@@ -1,0 +1,1 @@
+require("dotenv").config();const axios=require("axios");(async()=>{const{data}=await axios.get("http://localhost:5000/api/articles");for(const a of data){await axios.put(`http://localhost:5000/api/articles/${a._id}`,{updatedContent:a.content+"\n\nUpdated Version",references:["https://ref1.com","https://ref2.com"]});}})();

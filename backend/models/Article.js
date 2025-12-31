@@ -1,0 +1,1 @@
+const mongoose=require("mongoose");module.exports=mongoose.model("Article",new mongoose.Schema({title:String,content:String,sourceUrl:String,updatedContent:String,references:[String]},{timestamps:true}));

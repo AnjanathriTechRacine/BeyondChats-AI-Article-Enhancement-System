@@ -1,0 +1,1 @@
+import {useEffect,useState} from "react";import axios from "axios";export default function App(){const[a,setA]=useState([]);useEffect(()=>{axios.get("http://localhost:5000/api/articles").then(r=>setA(r.data));},[]);return <div>{a.map(x=><div key={x._id}><h2>{x.title}</h2><p>{x.updatedContent||x.content}</p></div>)}</div>}
